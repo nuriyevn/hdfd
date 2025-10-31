@@ -1,0 +1,1 @@
+crypto.exe -task:keys -length:1024 -private:private_128.bin -public:public_128.bin

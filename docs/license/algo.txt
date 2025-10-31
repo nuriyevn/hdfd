@@ -1,0 +1,144 @@
+1. UserMode Client (installator)
+
+1.1. Читает серийник hdd (алгорит чтения серийника и преобразования будет описан отдельно).
+1.2. Генерит md5-hash от серийника hdd.
+1.3. Переводит полученный md5-hash в текстовую строку длинной 32 байта вида: 
+     55AA66BB77CC88DD99EE00FF01020306 (hex представление полученного хеша, все буквы в верхнем регистре).
+1.4. Показывает клиенту полученную строку.
+
+2. User
+
+2.1. Заходит на сайт и вводит строку md5-hash-а полученную от программы инсталятора на шаге 1.4.
+2.2. В ответ сервер генерит подпись для данного md5-hash-а.
+
+3. Server
+
+3.1. Получив от клиента md5-hash-а сервер подписывает строку (sign) с помощью private rsa ключа.
+3.2. Полученную подпись сервер переводит в текстовую строку вида:
+     55AA66BB77CC88DD99EE00FF01020306...XXXXXXXXXX (hex представление полученного хеша, все буквы в верхнем регистре).
+3.3. Полученная на предыдущем шаге строка отправляется пользователю.
+
+4. User
+
+4.1. Запускает конфигурационную панель нашего ПО и вводит подпись полученную на шаге 3.3.
+
+5. Конфигурационная панель
+
+5.1. Получив от юзера подпись записывает ее в реестр, в настройки драйвера (с помощью хелперного метода из dll
+    предоставляющей api к драйверу).
+
+6. Драйвер защиты
+
+6.1. При старте драйвера (на этапе загрузки ОС) драйвер получает серийник hdd (алгорит чтения серийника и 
+     преобразования будет описан отдельно), генерит на основе него md5-hash и преобразует полученный хеш в hex-string.
+6.2. При старте драйвера производится чтение настроек, в частности подписи полученной от server-a на шаге 3.3. Для 
+     проверки используется public rsa ключ зашитый в код драйвера.
+6.3. Производится провека соответствия подписи и md5-hash-а серийника hdd.
+6.4. Если проверка подтвердила валидность подписи, драйвер переходит в рабочий режим, иначе остается в триальном 
+     режиме.
+
+7. Генерация ключей
+
+7.1. Предлагается использовать rsa ключ длинной 1024 бита (128 байт), в этом случае длина подписи также будет 
+     равна 128 байт, что не особо должно шокировать юзера ;)) Хотя можно сгенерить ключ и длиннее (до 4192 бит).
+
+
+
+8. Алгоритм чтения серийника hdd.
+
+8.1. Открыть (CreateFile) диск на котором расположен защищаемый том.
+8.2. Сформировать запрос на чтение серийника указав в качестве номера диска число - 0.
+8.3. Отправить запрос используя HANDLE диска полученный на шаге 8.1.
+8.4. Полученные при чтениии с диска данные обработать следующим образом (данный алгоритм может быть зашит в 
+     api dll поставляемой с драйвером):
+
+     unsigned char* process_hdd_data (unsigned char* out_buffer)
+     {
+         SENDCMDOUTPARAMS* out_params = reinterpret_cast<SENDCMDOUTPARAMS*> (out_buffer);    
+         IDSECTOR*         id_sector  = reinterpret_cast<IDSECTOR*> (out_params->bBuffer);
+        
+         transform_smart_string (&id_sector->sSerialNumber[0], &id_sector->sSerialNumber[sizeof (id_sector->sSerialNumber) / sizeof (id_sector->sSerialNumber[0])], &id_sector->sSerialNumber[0]);
+         transform_smart_string (&id_sector->sFirmwareRev[0], &id_sector->sFirmwareRev[sizeof (id_sector->sFirmwareRev) / sizeof (id_sector->sFirmwareRev[0])], &id_sector->sFirmwareRev[0]);
+         transform_smart_string (&id_sector->sModelNumber[0], &id_sector->sModelNumber[sizeof (id_sector->sModelNumber) / sizeof (id_sector->sModelNumber[0])], &id_sector->sModelNumber[0]);
+
+         size = sizeof (id_sector->sSerialNumber) / sizeof (id_sector->sSerialNumber[0]) + sizeof (id_sector->sFirmwareRev) / sizeof (id_sector->sFirmwareRev[0]) + sizeof (id_sector->sModelNumber) / sizeof (id_sector->sModelNumber[0]) + 3;
+
+         unsigned char* result = new unsigned char[size];
+         if (NULL != result.get ())
+         {
+            unsigned char* ptr = result;
+
+            size = sizeof (id_sector->sSerialNumber) / sizeof (id_sector->sSerialNumber[0]);
+            memcpy (ptr, &id_sector->sSerialNumber[0], size);
+            ptr += size;
+            
+            *ptr++ = ':';
+                        
+            size = sizeof (id_sector->sFirmwareRev) / sizeof (id_sector->sFirmwareRev[0]);
+            memcpy (ptr, &id_sector->sFirmwareRev[0], size);
+            ptr += size;
+            
+            *ptr++ = ':';
+            
+            size = sizeof (id_sector->sModelNumber) / sizeof (id_sector->sModelNumber[0]);
+            memcpy (ptr, &id_sector->sModelNumber[0], size);
+            ptr += size;
+            
+            *ptr++ = '\0';
+
+            return result;
+         }
+
+         return NULL;
+     }
+
+     char* transform_smart_string (char* first, char* last, char* result)
+     {
+         for ( ; first < last; first+=2, result+=2)
+         {
+             *(result)    = *(first);
+             *(result+1)  = *(first+1);
+             
+             *(result)   ^= *(result+1);
+             *(result+1) ^= *(result);
+             *(result)   ^= *(result+1);
+         }    
+         
+         return result;
+     } // transform_smart_string
+
+     #pragma pack(push,1)
+     typedef struct _IDSECTOR 
+     {
+         USHORT  wGenConfig;
+         USHORT  wNumCyls;
+         USHORT  wReserved;
+         USHORT  wNumHeads;
+         USHORT  wBytesPerTrack;
+         USHORT  wBytesPerSector;
+         USHORT  wSectorsPerTrack;
+         USHORT  wVendorUnique[3];
+         CHAR    sSerialNumber[20];
+         USHORT  wBufferType;
+         USHORT  wBufferSize;
+         USHORT  wECCSize;
+         CHAR    sFirmwareRev[8];
+         CHAR    sModelNumber[40];
+         USHORT  wMoreVendorUnique;
+         USHORT  wDoubleWordIO;
+         USHORT  wCapabilities;
+         USHORT  wReserved1;
+         USHORT  wPIOTiming;
+         USHORT  wDMATiming;
+         USHORT  wBS;
+         USHORT  wNumCurrentCyls;
+         USHORT  wNumCurrentHeads;
+         USHORT  wNumCurrentSectorsPerTrack;
+         ULONG   ulCurrentSectorCapacity;
+         USHORT  wMultSectorStuff;
+         ULONG   ulTotalAddressableSectors;
+         USHORT  wSingleWordDMA;
+         USHORT  wMultiWordDMA;
+         BYTE    bReserved[128];
+     } IDSECTOR, *PIDSECTOR;
+     #pragma pack(pop)

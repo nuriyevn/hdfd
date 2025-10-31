@@ -1,0 +1,297 @@
+// Microsoft Visual C++ generated resource script.
+//
+#include "resource.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 2 resource.
+//
+#define APSTUDIO_HIDDEN_SYMBOLS
+#include "windows.h"
+#undef APSTUDIO_HIDDEN_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+#undef APSTUDIO_READONLY_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+// Russian resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_RUS)
+#ifdef _WIN32
+LANGUAGE LANG_RUSSIAN, SUBLANG_DEFAULT
+#pragma code_page(1251)
+#endif //_WIN32
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Menu
+//
+
+IDC_UD_GUI_MSVC71_W32 MENU 
+BEGIN
+    POPUP "&File"
+    BEGIN
+        MENUITEM "E&xit",                       IDM_EXIT
+    END
+    POPUP "&Help"
+    BEGIN
+        MENUITEM "&About ...",                  IDM_ABOUT
+    END
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Accelerator
+//
+
+IDC_UD_GUI_MSVC71_W32 ACCELERATORS 
+BEGIN
+    "?",            IDM_ABOUT,              ASCII,  ALT
+    "/",            IDM_ABOUT,              ASCII,  ALT
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Dialog
+//
+
+IDD_DIALOG_UD_CONTROL DIALOGEX 0, 0, 363, 313
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Undoable disk control console"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    DEFPUSHBUTTON   "E&xit",IDOK,301,290,55,14
+    GROUPBOX        "Driver state",IDC_STATIC,7,7,292,298
+    LTEXT           "Version:",IDC_STATIC,10,23,27,8
+    GROUPBOX        "Safe volume",IDC_STATIC,7,61,147,99,0,WS_EX_TRANSPARENT
+    GROUPBOX        "Journal volume",IDC_STATIC,153,61,146,99
+    EDITTEXT        IDC_EDIT_VERSION,40,20,108,14,ES_AUTOHSCROLL | ES_READONLY
+    LTEXT           "Name:",IDC_STATIC,15,75,21,8
+    LTEXT           "Size:",IDC_STATIC,21,92,15,8
+    EDITTEXT        IDC_EDIT_SAFE_VOL_SIZE,39,89,108,14,ES_AUTOHSCROLL | ES_READONLY
+    LTEXT           "Name:",IDC_STATIC,158,75,21,8
+    LTEXT           "Size:",IDC_STATIC,164,92,15,8
+    EDITTEXT        IDC_EDIT_JOURNAL_VOL_NAME,182,72,108,14,ES_AUTOHSCROLL | ES_READONLY
+    EDITTEXT        IDC_EDIT_JOURNAL_VOL_SIZE,182,89,108,14,ES_AUTOHSCROLL | ES_READONLY
+    LTEXT           "Mode:",IDC_STATIC,16,222,112,8
+    LTEXT           "Start action:",IDC_STATIC,16,253,110,8
+    LTEXT           "Passive counter:",IDC_STATIC,154,222,118,8
+    LTEXT           "Size of admin area:",IDC_STATIC,154,253,118,8
+    PUSHBUTTON      "set",IDC_BUTTON_SET_MODE,131,234,14,13,WS_GROUP
+    PUSHBUTTON      "set",IDC_BUTTON_SET_ACTION,131,264,14,13,WS_GROUP
+    PUSHBUTTON      "set",IDC_BUTTON_SET_COUNTER,275,234,14,13,WS_GROUP
+    EDITTEXT        IDC_EDIT_COUNTER,181,234,92,13,ES_AUTOHSCROLL | ES_NUMBER
+    PUSHBUTTON      "set",IDC_BUTTON_SET_ADMIN_SIZE,275,264,14,13,WS_GROUP
+    EDITTEXT        IDC_EDIT_ADMIN_SIZE,181,264,92,13,ES_AUTOHSCROLL | ES_NUMBER
+    COMBOBOX        IDC_COMBOBOX_MODE,36,234,93,43,CBS_DROPDOWN | CBS_SORT | WS_VSCROLL | WS_TABSTOP
+    COMBOBOX        IDC_COMBOBOX_ACTION,36,264,93,74,CBS_DROPDOWN | CBS_SORT | WS_VSCROLL | WS_TABSTOP
+    PUSHBUTTON      "Set Password",IDC_BUTTON_SET_PASSWORD,301,271,55,14
+    LTEXT           "Current mode:",IDC_STATIC,153,23,48,8
+    EDITTEXT        IDC_EDIT_CUR_MODE,202,20,87,14,ES_AUTOHSCROLL | ES_READONLY
+    PUSHBUTTON      "Set All",IDC_BUTTON_SET_ALL,301,253,55,14
+    GROUPBOX        "Safe disk",IDC_STATIC,7,126,147,34,0,WS_EX_TRANSPARENT
+    GROUPBOX        "Journal disk",IDC_STATIC,153,126,146,34
+    LTEXT           "Name:",IDC_STATIC,15,143,21,8
+    EDITTEXT        IDC_EDIT_SAFE_DISK_NAME,39,140,108,14,ES_AUTOHSCROLL | ES_READONLY
+    LTEXT           "Name:",IDC_STATIC,159,142,21,8
+    EDITTEXT        IDC_EDIT_JOURNAL_DISK_NAME,182,139,108,14,ES_AUTOHSCROLL | ES_READONLY
+    GROUPBOX        "",IDC_STATIC,7,155,292,63
+    LTEXT           "Type:",IDC_STATIC,15,181,21,8
+    EDITTEXT        IDC_EDIT_JOURNAL_TYPE,39,178,92,14,ES_AUTOHSCROLL | ES_READONLY
+    LTEXT           "System size:",IDC_STATIC,138,181,40,8
+    EDITTEXT        IDC_EDIT_JOURNAL_SYS_SIZE,182,178,108,14,ES_AUTOHSCROLL | ES_READONLY
+    LTEXT           "Journal information",IDC_STATIC,15,164,63,8
+    LTEXT           "Free size:",IDC_STATIC,147,200,31,8
+    EDITTEXT        IDC_EDIT_JOURNAL_FREE_SIZE,182,197,108,14,ES_AUTOHSCROLL | ES_READONLY
+    LTEXT           "Size:",IDC_STATIC,18,199,16,8
+    EDITTEXT        IDC_EDIT_JOURNAL_SIZE,39,197,92,14,ES_AUTOHSCROLL | ES_READONLY
+    PUSHBUTTON      "Refresh",IDC_BUTTON_REFRESH,301,234,55,14
+    EDITTEXT        IDC_EDIT_LAST_OP_STATUS,95,284,195,15,ES_AUTOHSCROLL | ES_READONLY
+    LTEXT           "Last operation status:",IDC_STATIC,16,286,74,8
+    LTEXT           "License:",IDC_STATIC,10,43,26,8
+    EDITTEXT        IDC_EDIT_LICENSE,39,41,78,14,ES_AUTOHSCROLL | ES_READONLY
+    LTEXT           "Trial counter:",IDC_STATIC,157,43,43,8
+    EDITTEXT        IDC_EDIT_TRIAL_COUNTER,201,41,88,14,ES_AUTOHSCROLL | ES_READONLY
+    PUSHBUTTON      "Volumes",IDC_BUTTON_VOLUMES,301,216,55,14
+    CONTROL         "Valid",IDC_CHECK_LICENSE_VALID,"Button",BS_AUTOCHECKBOX | WS_DISABLED,122,44,28,10
+    LTEXT           "Disk ID:",IDC_STATIC,12,112,25,8
+    EDITTEXT        IDC_EDIT_SAFE_DISK_ID,39,109,108,14,ES_AUTOHSCROLL | ES_READONLY
+    LTEXT           "Disk ID:",IDC_STATIC,155,112,25,8
+    EDITTEXT        IDC_EDIT_JOURNAL_DISK_ID,182,109,108,14,ES_AUTOHSCROLL | ES_READONLY
+    PUSHBUTTON      "Commit",IDC_BUTTON_COMMIT,301,199,27,14
+    EDITTEXT        IDC_EDIT_COMMIT_STATUS,329,199,27,14,ES_AUTOHSCROLL | ES_READONLY
+    COMBOBOX        IDC_COMBOBOX_SAFE_VOL_NAME,39,73,108,43,CBS_DROPDOWN | CBS_SORT | WS_VSCROLL | WS_TABSTOP
+    PUSHBUTTON      "Add volume",IDC_BUTTON_PROTECT_NEW_VOLUME,301,181,55,14
+END
+
+IDD_DIALOG_PASSWORD DIALOGEX 0, 0, 146, 64
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
+EXSTYLE WS_EX_TOOLWINDOW
+CAPTION "Password"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    DEFPUSHBUTTON   "OK",IDOK,37,36,26,14
+    PUSHBUTTON      "Cancel",IDCANCEL,82,36,26,14
+    EDITTEXT        IDC_EDIT_PASSWORD,18,14,109,14,ES_PASSWORD | ES_AUTOHSCROLL
+END
+
+IDD_DIALOG_CHANGE_PASSWORD DIALOGEX 0, 0, 187, 90
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Change password"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    DEFPUSHBUTTON   "OK",IDOK,39,69,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,95,69,50,14
+    LTEXT           "Old:",IDC_STATIC,39,15,14,8
+    LTEXT           "New:",IDC_STATIC,35,32,18,8
+    LTEXT           "New (repeat):",IDC_STATIC,7,49,46,8
+    EDITTEXT        IDC_EDIT_OLD_PASSWORD,63,12,101,14,ES_PASSWORD | ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIT_NEW_PASSWORD,63,30,101,14,ES_PASSWORD | ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIT_NEW_PASSWORD_REPEAT,63,48,101,14,ES_PASSWORD | ES_AUTOHSCROLL
+END
+
+IDD_DIALOG_PROTECT_NEW_VOLUME DIALOGEX 0, 0, 206, 133
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Add new safe volume"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    DEFPUSHBUTTON   "Add",IDOK,42,109,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,112,109,50,14
+    COMBOBOX        IDC_COMBO_VOLUME_NAME,70,35,121,52,CBS_DROPDOWN | CBS_SORT | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Volume link:",IDC_STATIC,29,37,38,8
+    EDITTEXT        IDC_EDIT_CONFIG_NAME,70,16,121,14,ES_AUTOHSCROLL
+    LTEXT           "Config name:",IDC_STATIC,24,19,43,8
+    EDITTEXT        IDC_EDIT_JOURNAL_FILE,70,53,121,14,ES_AUTOHSCROLL
+    LTEXT           "Journal file:",IDC_STATIC,30,56,37,8
+    EDITTEXT        IDC_EDIT_JOURNAL_SIZE,70,72,121,14,ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "Journal size (Mb):",IDC_STATIC,10,75,57,8
+    CONTROL         "Active start:",IDC_CHECK_IS_ACTIVE_START,"Button",BS_AUTOCHECKBOX | BS_LEFTTEXT | WS_TABSTOP,27,91,52,10
+END
+
+
+#ifdef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// TEXTINCLUDE
+//
+
+1 TEXTINCLUDE 
+BEGIN
+    "resource.h\0"
+END
+
+2 TEXTINCLUDE 
+BEGIN
+    "#define APSTUDIO_HIDDEN_SYMBOLS\r\n"
+    "#include ""windows.h""\r\n"
+    "#undef APSTUDIO_HIDDEN_SYMBOLS\r\n"
+    "\0"
+END
+
+3 TEXTINCLUDE 
+BEGIN
+    "\r\n"
+    "\0"
+END
+
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// DESIGNINFO
+//
+
+#ifdef APSTUDIO_INVOKED
+GUIDELINES DESIGNINFO 
+BEGIN
+    IDD_DIALOG_UD_CONTROL, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 356
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 306
+    END
+
+    IDD_DIALOG_PASSWORD, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 139
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 57
+    END
+
+    IDD_DIALOG_CHANGE_PASSWORD, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 180
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 83
+    END
+
+    IDD_DIALOG_PROTECT_NEW_VOLUME, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 199
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 126
+    END
+END
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// String Table
+//
+
+STRINGTABLE 
+BEGIN
+    IDS_APP_TITLE           "ud_gui"
+    IDS_STRING_MODE_ACTIVE  "Active"
+    IDS_STRING_MODE_PASSIVE "Passive"
+    IDS_STRING_ACTION_COMMIT "Commit"
+    IDS_STRING_ACTION_CONTINUE "Continue"
+    IDS_STRING_ACTION_ROLLBACK "Rollback"
+    IDC_UD_GUI_MSVC71_W32   "UD_GUI"
+    IDS_STRING_ACTION_PASSIVE_PROC "PassiveProcessing"
+    IDS_STRING_ACTION_ONCE_COMMIT "OnceCommit"
+END
+
+STRINGTABLE 
+BEGIN
+    IDS_STRING_ACTION_ONCE_CONTINUE "OnceContinue"
+    IDS_STRING_UNKNOWN      "Unknown"
+    IDS_STRING_ERROR_PASSWD_EQUAL "new passwords is not equivalent"
+    IDS_STRING_ERROR        "Error"
+    IDS_STRING_ERROR_LOAD_DRIVER 
+                            "driver not loaded or you don`t have necessary right for access to this driver"
+    IDS_STRING_DRIVER_VERSION "Version: %08x"
+    IDS_STRING_JOURNAL_TYPE_MIRROR "Mirror"
+    IDS_STRING_JOURNAL_TYPE_LIMITED "Limited"
+    IDS_STRING_COMMAND_SUCCESS "Success"
+    IDS_STRING_COMMAND_ERROR "Error"
+    IDS_STRING_JOURNAL_TYPE_MIRROR_V1 "Mirror_v1"
+    IDS_STRING_JOURNAL_TYPE_LIMITED_V2 "Limited_v2"
+    IDS_STRING_VOLUME_NAMES_CAPTION "Volumes"
+    IDS_STRING_VOLUME_NAMES_NOT_FOUND "Volumes not found"
+END
+
+#endif    // Russian resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+
+#ifndef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 3 resource.
+//
+
+
+/////////////////////////////////////////////////////////////////////////////
+#endif    // not APSTUDIO_INVOKED
+

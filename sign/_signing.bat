@@ -1,0 +1,1 @@
+crypto.exe -task:signing -data:md5_hash -result:md5_hash.sign -private:private_128.bin -salt:kernel::crypto

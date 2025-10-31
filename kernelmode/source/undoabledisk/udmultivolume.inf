@@ -1,0 +1,91 @@
+; undoablevolume.inf
+;
+; Installation inf for the Undoable Volume Filter Driver 
+;
+; Copyright (c) cb
+;
+
+[Version]
+Signature = "$Windows NT$"
+Class     = Volume
+ClassGUID = {71A27CDD-812A-11D0-BEC7-08002BE2092F}
+Provider  = %cb%
+DriverVer = 08/12/2004,5.1.2600.0
+
+
+;
+; General installation section
+;
+
+[DefaultInstall.NT]
+CopyFiles = @undovol.sys
+Addreg    = undoablevolume.AddReg
+DelReg    = undoablevolume.UpgradeDelReg
+
+[DestinationDirs]
+DefaultDestDir = 12
+
+;[undoablevolume.AddReg]
+;HKLM, System\CurrentControlSet\Control\Class\{71A27CDD-812A-11D0-BEC7-08002BE2092F}, LowerFilters, 0x00010008, undoablevolume
+
+[undoablevolume.UpgradeDelReg]
+HKLM, System\CurrentControlSet\Control\Class\{71A27CDD-812A-11D0-BEC7-08002BE2092F}, UpperFilters, 0x00000000, undoablevolume
+
+
+;
+; Service installation section
+;
+
+[DefaultInstall.NT.Services]
+AddService = undoablevolume, , undoablevolume.Service.Install,undoablevolume.EventLog.Install
+
+[undoablevolume.Service.Install]
+DisplayName    = %service_desc%
+ServiceType    = 1
+StartType      = 0
+ErrorControl   = 1
+ServiceBinary  = %12%\undovol.sys
+LoadOrderGroup = "PnP Filter"
+AddReg         = undoablevolume.Service.Parameters
+
+[undoablevolume.Service.Parameters]
+;HKR, Parameters, SafeVolumeName, 0x00000000, \Device\HarddiskVolume2
+;HKR, Parameters, JournalVolumeName, 0x00000000, \Device\HarddiskVolume3
+
+[undoablevolume.EventLog.Install]
+AddReg = undoablevolume.EventLog.AddReg
+
+[undoablevolume.EventLog.AddReg]
+HKR,,EventMessageFile,0x00020000,"%%SystemRoot%%\System32\IoLogMsg.dll;%%SystemRoot%%\System32\drivers\undovol.sys"
+;
+; Preceding entry on single line in INF file. Enclosing quotation marks 
+; prevent the semicolon from being interpreted as a comment.
+;
+HKR,,TypesSupported,0x00010001,7
+
+
+;
+; General uninstallation section
+;
+
+[DefaultUninstall.NT]
+DelFiles = @undovol.sys
+Delreg   = undoablevolume.DelReg
+
+[undoablevolume.DelReg]
+HKLM, System\CurrentControlSet\Control\Class\{71A27CDD-812A-11D0-BEC7-08002BE2092F}, LowerFilters, 0x00000000, undoablevolume
+
+;
+; Service uninstallation section
+;
+
+[DefaultUninstall.NT.Services]
+DelService = undoablevolume,0x0000
+
+;
+; Localizable Strings
+;
+
+[Strings]
+cb           = "cb"
+service_desc = "Undoable Volume Filter Driver with multivolume support"

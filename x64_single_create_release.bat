@@ -1,0 +1,1 @@
+call create_release.bat %1 x86_64 singlevol 2009

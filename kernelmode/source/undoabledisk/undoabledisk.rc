@@ -1,0 +1,167 @@
+// Microsoft Visual C++ generated resource script.
+//
+#include "resource.h"
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// 301
+//
+
+#ifdef _UD_MULTI_VOLUME_
+
+    #if (_UD_MULTI_DRIVER_BUILD_ & 0x3ff0) == 0x3010
+        IDR_RSA_KEY_PUBLIC          301                     "keys\multivolume\multivol_3018_public_128.bin"
+
+        #ifdef _DEBUG
+            IDR_RSA_KEY_PRIVATE     301                     "keys\multivolume\multivol_3018_private_128.bin"
+        #endif // _DEBUG
+    #elif (_UD_MULTI_DRIVER_BUILD_ & 0x3ff0) == 0x3020
+        IDR_RSA_KEY_PUBLIC          301                     "keys\multivolume\multivol_3028_public_128.bin"
+
+        #ifdef _DEBUG
+            IDR_RSA_KEY_PRIVATE     301                     "keys\multivolume\multivol_3028_private_128.bin"
+        #endif // _DEBUG
+    #elif (_UD_MULTI_DRIVER_BUILD_ & 0x3ff0) == 0x3030
+        IDR_RSA_KEY_PUBLIC          301                     "keys\multivolume\multivol_3038_public_128.bin"
+
+        #ifdef _DEBUG
+            IDR_RSA_KEY_PRIVATE     301                     "keys\multivolume\multivol_3038_private_128.bin"
+        #endif // _DEBUG
+    #elif (_UD_MULTI_DRIVER_BUILD_ & 0x3ff0) == 0x3040
+        IDR_RSA_KEY_PUBLIC          301                     "keys\multivolume\multivol_3048_public_128.bin"
+
+        #ifdef _DEBUG
+            IDR_RSA_KEY_PRIVATE     301                     "keys\multivolume\multivol_3048_private_128.bin"
+        #endif // _DEBUG
+    #elif (_UD_MULTI_DRIVER_BUILD_ & 0x3ff0) == 0x3050
+        IDR_RSA_KEY_PUBLIC          301                     "keys\multivolume\multivol_3058_public_128.bin"
+
+        #ifdef _DEBUG
+            IDR_RSA_KEY_PRIVATE     301                     "keys\multivolume\multivol_3058_private_128.bin"
+        #endif // _DEBUG
+    #elif (_UD_MULTI_DRIVER_BUILD_ & 0x3ff0) == 0x3060
+        IDR_RSA_KEY_PUBLIC          301                     "keys\multivolume\multivol_3068_public_128.bin"
+
+        #ifdef _DEBUG
+            IDR_RSA_KEY_PRIVATE     301                     "keys\multivolume\multivol_3068_private_128.bin"
+        #endif // _DEBUG
+    #elif (_UD_MULTI_DRIVER_BUILD_ & 0x3ff0) == 0x3070
+        IDR_RSA_KEY_PUBLIC          301                     "keys\multivolume\multivol_3078_public_128.bin"
+
+        #ifdef _DEBUG
+            IDR_RSA_KEY_PRIVATE     301                     "keys\multivolume\multivol_3078_private_128.bin"
+        #endif // _DEBUG
+    #elif (_UD_MULTI_DRIVER_BUILD_ & 0x3ff0) == 0x3080
+        IDR_RSA_KEY_PUBLIC          301                     "keys\multivolume\multivol_3088_public_128.bin"
+
+        #ifdef _DEBUG
+            IDR_RSA_KEY_PRIVATE     301                     "keys\multivolume\multivol_3088_private_128.bin"
+        #endif // _DEBUG
+    #elif (_UD_MULTI_DRIVER_BUILD_ & 0x3ff0) == 0x3090
+        IDR_RSA_KEY_PUBLIC          301                     "keys\multivolume\multivol_3098_public_128.bin"
+
+        #ifdef _DEBUG
+            IDR_RSA_KEY_PRIVATE     301                     "keys\multivolume\multivol_3098_private_128.bin"
+        #endif // _DEBUG
+    #elif (_UD_MULTI_DRIVER_BUILD_ & 0x3ff0) == 0x3100
+        IDR_RSA_KEY_PUBLIC          301                     "keys\multivolume\multivol_3108_public_128.bin"
+
+        #ifdef _DEBUG
+            IDR_RSA_KEY_PRIVATE     301                     "keys\multivolume\multivol_3108_private_128.bin"
+        #endif // _DEBUG
+    #elif (_UD_MULTI_DRIVER_BUILD_ & 0x3ff0) == 0x3fe0
+        IDR_RSA_KEY_PUBLIC          301                     "keys\multivolume\multivol_public_lite.bin"
+
+        #ifdef _DEBUG
+            IDR_RSA_KEY_PRIVATE     301                     "keys\multivolume\multivol_private_lite.bin"
+        #endif // _DEBUG
+    #elif (_UD_MULTI_DRIVER_BUILD_ & 0x3ff0) == 0x3ff0
+        IDR_RSA_KEY_PUBLIC          301                     "keys\multivolume\multivol_public_freeware.bin"
+
+        #ifdef _DEBUG
+            IDR_RSA_KEY_PRIVATE     301                     "keys\multivolume\multivol_private_freeware.bin"
+        #endif // _DEBUG
+    #else // _UD_MULTI_DRIVER_BUILD_ == 0x3008
+        IDR_RSA_KEY_PUBLIC          301                     "keys\multivolume\multivol_public_128.bin"
+
+        #ifdef _DEBUG
+            IDR_RSA_KEY_PRIVATE     301                     "keys\multivolume\multivol_private_128.bin"
+        #endif // _DEBUG
+    #endif
+
+#else
+    #if (_UD_SINGLE_DRIVER_BUILD_ & 0x3ff0) == 0x2010
+        IDR_RSA_KEY_PUBLIC          301                     "keys\singlevolume\singlevol_2018_public_128.bin"
+
+        #ifdef _DEBUG
+            IDR_RSA_KEY_PRIVATE     301                     "keys\singlevolume\singlevol_2018_private_128.bin"
+        #endif // _DEBUG
+    #elif (_UD_SINGLE_DRIVER_BUILD_ & 0x3ff0) == 0x2020
+        IDR_RSA_KEY_PUBLIC          301                     "keys\singlevolume\singlevol_2028_public_128.bin"
+
+        #ifdef _DEBUG
+            IDR_RSA_KEY_PRIVATE     301                     "keys\singlevolume\singlevol_2028_private_128.bin"
+        #endif // _DEBUG
+    #elif (_UD_SINGLE_DRIVER_BUILD_ & 0x3ff0) == 0x2030
+        IDR_RSA_KEY_PUBLIC          301                     "keys\singlevolume\singlevol_2038_public_128.bin"
+
+        #ifdef _DEBUG
+            IDR_RSA_KEY_PRIVATE     301                     "keys\singlevolume\singlevol_2038_private_128.bin"
+        #endif // _DEBUG
+    #elif (_UD_SINGLE_DRIVER_BUILD_ & 0x3ff0) == 0x2040
+        IDR_RSA_KEY_PUBLIC          301                     "keys\singlevolume\singlevol_2048_public_128.bin"
+
+        #ifdef _DEBUG
+            IDR_RSA_KEY_PRIVATE     301                     "keys\singlevolume\singlevol_2048_private_128.bin"
+        #endif // _DEBUG
+    #elif (_UD_SINGLE_DRIVER_BUILD_ & 0x3ff0) == 0x2050
+        IDR_RSA_KEY_PUBLIC          301                     "keys\singlevolume\singlevol_2058_public_128.bin"
+
+        #ifdef _DEBUG
+            IDR_RSA_KEY_PRIVATE     301                     "keys\singlevolume\singlevol_2058_private_128.bin"
+        #endif // _DEBUG
+    #elif (_UD_SINGLE_DRIVER_BUILD_ & 0x3ff0) == 0x2060
+        IDR_RSA_KEY_PUBLIC          301                     "keys\singlevolume\singlevol_2068_public_128.bin"
+
+        #ifdef _DEBUG
+            IDR_RSA_KEY_PRIVATE     301                     "keys\singlevolume\singlevol_2068_private_128.bin"
+        #endif // _DEBUG
+    #elif (_UD_SINGLE_DRIVER_BUILD_ & 0x3ff0) == 0x2070
+        IDR_RSA_KEY_PUBLIC          301                     "keys\singlevolume\singlevol_2078_public_128.bin"
+
+        #ifdef _DEBUG
+            IDR_RSA_KEY_PRIVATE     301                     "keys\singlevolume\singlevol_2078_private_128.bin"
+        #endif // _DEBUG
+    #elif (_UD_SINGLE_DRIVER_BUILD_ & 0x3ff0) == 0x2080
+        IDR_RSA_KEY_PUBLIC          301                     "keys\singlevolume\singlevol_2088_public_128.bin"
+
+        #ifdef _DEBUG
+            IDR_RSA_KEY_PRIVATE     301                     "keys\singlevolume\singlevol_2088_private_128.bin"
+        #endif // _DEBUG
+    #elif (_UD_SINGLE_DRIVER_BUILD_ & 0x3ff0) == 0x2090
+        IDR_RSA_KEY_PUBLIC          301                     "keys\singlevolume\singlevol_2098_public_128.bin"
+
+        #ifdef _DEBUG
+            IDR_RSA_KEY_PRIVATE     301                     "keys\singlevolume\singlevol_2098_private_128.bin"
+        #endif // _DEBUG
+    #elif (_UD_SINGLE_DRIVER_BUILD_ & 0x3ff0) == 0x2100
+        IDR_RSA_KEY_PUBLIC          301                     "keys\singlevolume\singlevol_2108_public_128.bin"
+
+        #ifdef _DEBUG
+            IDR_RSA_KEY_PRIVATE     301                     "keys\singlevolume\singlevol_2108_private_128.bin"
+        #endif // _DEBUG
+    #else // _UD_SINGLE_DRIVER_BUILD_ == 0x2008 || _UD_SINGLE_DRIVER_BUILD_ == 0x2009
+        IDR_RSA_KEY_PUBLIC          301                     "keys\singlevolume\singlevol_public_128.bin"
+
+        #ifdef _DEBUG
+            IDR_RSA_KEY_PRIVATE     301                     "keys\singlevolume\singlevol_private_128.bin"
+        #endif // _DEBUG
+    #endif
+    
+    //IDR_RSA_KEY_PUBLIC          301                     "keys\singlevolume\singlevol_public_128.bin"
+
+    //#ifdef _DEBUG
+    //    IDR_RSA_KEY_PRIVATE     301                     "keys\singlevolume\singlevol_private_128.bin"
+    //#endif // _DEBUG
+#endif // _UD_MULTI_VOLUME_
